@@ -41,7 +41,9 @@ export function ProjectIndex({ projects }: ProjectIndexProps) {
                 <span className="leaf-category">{project.category}</span>
               </span>
               <span className="leaf-stack">
-                {project.technologies.join(" / ")}
+                {project.technologies.map((technology) => (
+                  <span key={technology}>{technology}</span>
+                ))}
               </span>
               <span className="leaf-cue">
                 {isOpen ? "Fold" : "Unfold"}
@@ -51,7 +53,7 @@ export function ProjectIndex({ projects }: ProjectIndexProps) {
               </span>
             </button>
 
-            <div className="leaf-fold" id={panelId} inert={!isOpen}>
+            <div className="leaf-fold" id={panelId} inert={isOpen ? undefined : true}>
               <div className="leaf-fold-inner">
                 <div className="leaf-detail">
                   <p className="leaf-description">{project.description}</p>

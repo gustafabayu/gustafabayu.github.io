@@ -22,11 +22,15 @@ export default function Home() {
             </nav>
             <a className="masthead-action" href="#contact">
               Discuss a project
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M4 10h11M10 4l6 6-6 6" />
+              </svg>
             </a>
           </div>
         </header>
 
         <main id="main-content">
+          {/* Spread 1: Opening + Work */}
           <section
             id="home"
             className="spread spread-opening"
@@ -115,6 +119,7 @@ export default function Home() {
             </section>
           </section>
 
+          {/* Spread 2: Practice + About */}
           <section className="spread spread-practice">
             <section
               id="building"
@@ -171,6 +176,7 @@ export default function Home() {
             </section>
           </section>
 
+          {/* Spread 3: Contact (closing) */}
           <section
             id="contact"
             className="closing"
