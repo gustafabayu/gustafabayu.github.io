@@ -17,25 +17,19 @@ module.exports = {
     },
     extend: {
       colors: {
-        paper: "#FFF6E8",
-        pink: "#FF3EA5",
-        blue: "#1E4FFF",
-        yellow: "#FFD22A",
-        ink: "#17243A",
+        desk: "#E3D9C8",
+        stock: "#F4EFE4",
+        raised: "#FBF7EE",
+        kraft: "#C9B79B",
+        ink: "#242424",
+        vermilion: "#D33632",
       },
       fontFamily: {
         sans: ["var(--font-body)", "Arial", "sans-serif"],
-        display: ["var(--font-display)", "Arial", "sans-serif"],
-        mono: [
-          "var(--font-geist-mono)",
-          "Menlo",
-          "Monaco",
-          "Courier New",
-          "monospace",
-        ],
+        display: ["var(--font-display)", "Georgia", "serif"],
       },
       maxWidth: {
-        container: "1200px",
+        container: "1280px",
       },
     },
   },
