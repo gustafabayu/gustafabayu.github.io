@@ -13,51 +13,54 @@ export function ProjectIndex({ projects }: ProjectIndexProps) {
   );
 
   if (projects.length === 0) {
-    return <p className="empty-projects">No project records are available.</p>;
+    return <p className="empty-records">No project records are available.</p>;
   }
 
   return (
-    <ol className="project-leaves" aria-label="Project records">
-      {projects.map((project) => {
+    <ol className="record-list" aria-label="Project records">
+      {projects.map((project, index) => {
         const isOpen = project.id === activeProjectId;
-        const panelId = `leaf-${project.id}`;
+        const panelId = `record-${project.id}`;
 
         return (
           <li
             key={project.id}
-            className={`project-leaf${isOpen ? " is-open" : ""}`}
+            className={`record${isOpen ? " is-open" : ""}`}
           >
             <button
               type="button"
-              className="leaf-toggle"
+              className="record-toggle"
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() =>
                 setActiveProjectId(isOpen ? null : project.id)
               }
             >
-              <span className="leaf-title">
-                <span className="leaf-name">{project.name}</span>
-                <span className="leaf-category">{project.category}</span>
+              <span className="record-index" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="leaf-stack">
+              <span className="record-title">
+                <span className="record-name">{project.name}</span>
+                <span className="record-category">{project.category}</span>
+              </span>
+              <span className="record-stack">
                 {project.technologies.map((technology) => (
                   <span key={technology}>{technology}</span>
                 ))}
               </span>
-              <span className="leaf-cue">
-                {isOpen ? "Fold" : "Unfold"}
+              <span className="record-cue">
+                {isOpen ? "Close" : "Inspect"}
                 <svg aria-hidden="true" viewBox="0 0 20 20">
                   <path d="M4 10h11M10 4l6 6-6 6" />
                 </svg>
               </span>
             </button>
 
-            <div className="leaf-fold" id={panelId} inert={isOpen ? undefined : true}>
-              <div className="leaf-fold-inner">
-                <div className="leaf-detail">
-                  <p className="leaf-description">{project.description}</p>
-                  <dl className="leaf-facts">
+            <div className="record-fold" id={panelId} inert={isOpen ? undefined : true}>
+              <div className="record-fold-inner">
+                <div className="record-detail">
+                  <p className="record-description">{project.description}</p>
+                  <dl className="record-facts">
                     <div>
                       <dt>Role</dt>
                       <dd>{project.role}</dd>
@@ -65,7 +68,7 @@ export function ProjectIndex({ projects }: ProjectIndexProps) {
                     <div>
                       <dt>Stack</dt>
                       <dd>
-                        <ul className="leaf-tech" aria-label="Technology stack">
+                        <ul className="record-tech" aria-label="Technology stack">
                           {project.technologies.map((technology) => (
                             <li key={technology}>{technology}</li>
                           ))}
@@ -81,7 +84,7 @@ export function ProjectIndex({ projects }: ProjectIndexProps) {
                   </dl>
                   {project.links.github && (
                     <a
-                      className="leaf-source"
+                      className="source-action"
                       href={project.links.github}
                       target="_blank"
                       rel="noopener noreferrer"
