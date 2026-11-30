@@ -17,16 +17,20 @@ module.exports = {
     },
     extend: {
       colors: {
-        desk: "#E3D9C8",
-        stock: "#F4EFE4",
-        raised: "#FBF7EE",
-        kraft: "#C9B79B",
-        ink: "#242424",
-        vermilion: "#D33632",
+        paper: "#FFF6E8",
+        raised: "#FFFAF2",
+        shade: "#F0E2CD",
+        ink: "#17243A",
+        "ink-soft": "#42506A",
+        blue: "#1E4FFF",
+        "blue-deep": "#1436CC",
+        pink: "#FF3EA5",
+        "pink-deep": "#C9117A",
+        yellow: "#FFD22A",
       },
       fontFamily: {
         sans: ["var(--font-body)", "Arial", "sans-serif"],
-        display: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-display)", "Arial", "sans-serif"],
       },
       maxWidth: {
         container: "1280px",
