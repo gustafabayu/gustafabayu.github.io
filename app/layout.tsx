@@ -10,9 +10,9 @@ const sans = Libre_Franklin({
 });
 
 export const metadata: Metadata = {
-  title: "Gustafa Bayu | Application Developer",
+  title: "Gustafa Bayu | Freelance Application Developer",
   description:
-    "Gustafa Bayu is an application developer focused on backend systems, APIs, and web applications, with more than 10 years of professional experience.",
+    "Gustafa Bayu is a freelance application developer focused on backend systems, APIs, and web applications, with more than 10 years of professional experience.",
   keywords: ["application developer", "backend systems", "API development", "web applications"],
   authors: [{ name: "Gustafa Bayu" }],
   openGraph: {

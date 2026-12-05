@@ -30,7 +30,7 @@ export const projects: Project[] = [
     id: "go-bookstore",
     name: "Go Bookstore",
     category: "REST API",
-    description: "A MySQL-backed book management service built to practice idiomatic Go, persistence, and API structure.",
+    description: "A book management REST API in Go backed by MySQL, with a small persistence layer and straightforward handlers.",
     role: "Backend development",
     technologies: ["Go", "MySQL"],
     links: {
@@ -41,7 +41,7 @@ export const projects: Project[] = [
     id: "spring-adminhr",
     name: "Spring Admin HR",
     category: "REST API",
-    description: "Spring Boot and PostgreSQL REST API focused on structured administration and backend API conventions.",
+    description: "A Spring Boot and PostgreSQL REST API for structured administration, organized around conventional backend layering.",
     role: "Backend development",
     technologies: ["Java", "Spring", "PostgreSQL"],
     links: {
@@ -52,7 +52,7 @@ export const projects: Project[] = [
     id: "microservice-order",
     name: "Go Order Microservice",
     category: "Microservice",
-    description: "An order service built with Go, Chi, and Redis for exploring service boundaries and storage integration.",
+    description: "An order service in Go with Chi and Redis, split around clear service boundaries and separate storage.",
     role: "Backend development",
     technologies: ["Go", "Chi", "Redis"],
     links: {
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     id: "spring-membership",
     name: "Spring Membership",
     category: "REST API",
-    description: "Membership REST service documented with OpenAPI and built around a maintainable Spring project structure.",
+    description: "A membership REST service in Java and Spring, documented with OpenAPI and structured for maintenance.",
     role: "Backend development",
     technologies: ["Java", "Spring", "OpenAPI"],
     links: {
