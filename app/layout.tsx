@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Roboto_Slab } from "next/font/google";
+import { Archivo, Public_Sans } from "next/font/google";
 import "../src/input.css";
 
-const bodyFont = DM_Sans({
+const bodyFont = Public_Sans({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
 });
 
-const displayFont = Roboto_Slab({
+const displayFont = Archivo({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#d8d0bf",
+  themeColor: "#f4f3ee",
 };
 
 export default function RootLayout({
