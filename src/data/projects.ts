@@ -71,3 +71,27 @@ export const projects: Project[] = [
     },
   },
 ];
+
+export type ProjectCategory = {
+  name: string;
+  slug: string;
+  count: number;
+};
+
+function toSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+export const projectCategories: ProjectCategory[] = Array.from(
+  projects
+    .reduce((counts, project) => {
+      counts.set(project.category, (counts.get(project.category) ?? 0) + 1);
+      return counts;
+    }, new Map<string, number>())
+    .entries()
+)
+  .map(([name, count]) => ({ name, slug: toSlug(name), count }))
+  .sort((a, b) => a.name.localeCompare(b.name));

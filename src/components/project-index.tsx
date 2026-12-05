@@ -1,84 +1,68 @@
-"use client";
+import type { Project, ProjectCategory } from "../data/projects";
 
-import { useState } from "react";
-import type { Project } from "../data/projects";
-
-type ProjectIndexProps = {
+type ProjectArchiveProps = {
   projects: Project[];
+  categories: ProjectCategory[];
 };
 
-export function ProjectIndex({ projects }: ProjectIndexProps) {
-  const [activeProjectId, setActiveProjectId] = useState<string | null>(
-    projects[0]?.id ?? null
-  );
-
+export function ProjectArchive({ projects, categories }: ProjectArchiveProps) {
   if (projects.length === 0) {
-    return <p className="empty-records">No project records are available.</p>;
+    return <p className="empty-archive">No project records are available.</p>;
   }
 
+  const orderedProjects = categories.flatMap((category) =>
+    projects.filter((project) => project.category === category.name)
+  );
+  const recordNumbers = new Map(
+    orderedProjects.map((project, index) => [
+      project.id,
+      String(index + 1).padStart(2, "0"),
+    ])
+  );
+
   return (
-    <ol className="record-list" aria-label="Project records">
-      {projects.map((project, index) => {
-        const isOpen = project.id === activeProjectId;
-        const panelId = `record-${project.id}`;
+    <div className="archive">
+      {categories.map((category, index) => {
+        const group = projects.filter(
+          (project) => project.category === category.name
+        );
+        const groupTitleId = `category-${category.slug}-title`;
 
         return (
-          <li
-            key={project.id}
-            className={`record${isOpen ? " is-open" : ""}`}
+          <section
+            key={category.slug}
+            id={`category-${category.slug}`}
+            className="category-group"
+            aria-labelledby={groupTitleId}
           >
-            <button
-              type="button"
-              className="record-toggle"
-              aria-expanded={isOpen}
-              aria-controls={panelId}
-              onClick={() =>
-                setActiveProjectId(isOpen ? null : project.id)
-              }
-            >
-              <span className="record-callno" aria-hidden="true">
+            <header className="group-head">
+              <span className="group-code" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="record-head">
-                <span className="record-name">{project.name}</span>
-                <span className="record-category">{project.category}</span>
+              <h3 id={groupTitleId}>{category.name}</h3>
+              <span className="group-count">
+                {group.length} {group.length === 1 ? "record" : "records"}
               </span>
-              <span className="record-stack">
-                {project.technologies.map((technology) => (
-                  <span key={technology}>{technology}</span>
-                ))}
-              </span>
-              <span className="record-cue">
-                {isOpen ? "Return card" : "Pull card"}
-                <svg aria-hidden="true" viewBox="0 0 20 20">
-                  <path d="M5 8l5 5 5-5" />
-                </svg>
-              </span>
-            </button>
+            </header>
 
-            <div
-              className="record-fold"
-              id={panelId}
-              inert={isOpen ? undefined : true}
-            >
-              <div className="record-fold-inner">
-                <div className="record-detail">
-                  <p className="field-label">Card notes</p>
-                  <p className="record-description">{project.description}</p>
-                  <dl className="record-facts">
+            <ol className="project-list">
+              {group.map((project) => (
+                <li key={project.id} className="project-row">
+                  <span className="project-number" aria-hidden="true">
+                    {recordNumbers.get(project.id)}
+                  </span>
+                  <div className="project-copy">
+                    <h4 className="project-name">{project.name}</h4>
+                    <p className="project-desc">{project.description}</p>
+                  </div>
+                  <dl className="project-meta">
                     <div>
                       <dt>Role</dt>
                       <dd>{project.role}</dd>
                     </div>
                     <div>
                       <dt>Stack</dt>
-                      <dd>
-                        <ul className="record-tech" aria-label="Technology stack">
-                          {project.technologies.map((technology) => (
-                            <li key={technology}>{technology}</li>
-                          ))}
-                        </ul>
-                      </dd>
+                      <dd>{project.technologies.join(" / ")}</dd>
                     </div>
                     {project.outcome && (
                       <div>
@@ -89,22 +73,20 @@ export function ProjectIndex({ projects }: ProjectIndexProps) {
                   </dl>
                   {project.links.github && (
                     <a
-                      className="source-action"
+                      className="project-link"
                       href={project.links.github}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Open source repository
+                      Repository
                     </a>
                   )}
-                </div>
-              </div>
-            </div>
-
-            <span className="card-hole" aria-hidden="true" />
-          </li>
+                </li>
+              ))}
+            </ol>
+          </section>
         );
       })}
-    </ol>
+    </div>
   );
 }
