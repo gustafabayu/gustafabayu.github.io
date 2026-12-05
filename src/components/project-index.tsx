@@ -36,10 +36,10 @@ export function ProjectIndex({ projects }: ProjectIndexProps) {
                 setActiveProjectId(isOpen ? null : project.id)
               }
             >
-              <span className="record-index" aria-hidden="true">
+              <span className="record-callno" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="record-title">
+              <span className="record-head">
                 <span className="record-name">{project.name}</span>
                 <span className="record-category">{project.category}</span>
               </span>
@@ -49,16 +49,21 @@ export function ProjectIndex({ projects }: ProjectIndexProps) {
                 ))}
               </span>
               <span className="record-cue">
-                {isOpen ? "Close" : "Inspect"}
+                {isOpen ? "Return card" : "Pull card"}
                 <svg aria-hidden="true" viewBox="0 0 20 20">
-                  <path d="M4 10h11M10 4l6 6-6 6" />
+                  <path d="M5 8l5 5 5-5" />
                 </svg>
               </span>
             </button>
 
-            <div className="record-fold" id={panelId} inert={isOpen ? undefined : true}>
+            <div
+              className="record-fold"
+              id={panelId}
+              inert={isOpen ? undefined : true}
+            >
               <div className="record-fold-inner">
                 <div className="record-detail">
+                  <p className="field-label">Card notes</p>
                   <p className="record-description">{project.description}</p>
                   <dl className="record-facts">
                     <div>
@@ -90,14 +95,13 @@ export function ProjectIndex({ projects }: ProjectIndexProps) {
                       rel="noopener noreferrer"
                     >
                       Open source repository
-                      <svg aria-hidden="true" viewBox="0 0 20 20">
-                        <path d="M4 10h11M10 4l6 6-6 6" />
-                      </svg>
                     </a>
                   )}
                 </div>
               </div>
             </div>
+
+            <span className="card-hole" aria-hidden="true" />
           </li>
         );
       })}
