@@ -12,11 +12,11 @@ export default function Home() {
         <div className="shell header-inner">
           <a className="brand" href="#home" aria-label="Gustafa Bayu, home">
             <span className="brand-name">Gustafa Bayu</span>
-            <span className="brand-role">Application developer</span>
+            <span className="brand-role">Freelance application developer</span>
           </a>
           <nav className="site-nav" aria-label="Primary navigation">
             <a href="#work">Work</a>
-            <a href="#building">Practice</a>
+            <a href="#building">Approach</a>
             <a href="#about">About</a>
             <a className="nav-contact" href="#contact">
               Contact
@@ -29,15 +29,17 @@ export default function Home() {
         <section id="home" className="hero" aria-labelledby="hero-title">
           <div className="shell hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow">Application development</p>
+              <p className="eyebrow">Open for freelance projects</p>
               <h1 id="hero-title">
-                Backend systems, APIs, and web applications
+                Backend systems your product can grow on
                 <span className="accent-dot">.</span>
               </h1>
               <p className="hero-intro">
-                I am an application developer focused on backend systems, APIs,
-                and web applications, with more than 10 years of professional
-                experience.
+                I am Gustafa Bayu. For more than 10 years I have built the
+                server side of web products: APIs, data models, integrations,
+                and the applications that sit on top of them. If your product
+                needs a backend you can keep extending, that is the work I take
+                on.
               </p>
               <div className="hero-actions">
                 <a
@@ -49,7 +51,7 @@ export default function Home() {
                   Start a conversation
                 </a>
                 <a className="btn-link" href="#work">
-                  View the work
+                  Read the code
                 </a>
               </div>
             </div>
@@ -68,8 +70,12 @@ export default function Home() {
                   <dd>Backend systems, APIs, web applications</dd>
                 </div>
                 <div>
-                  <dt>Repositories</dt>
-                  <dd>{projects.length} public projects</dd>
+                  <dt>Stack</dt>
+                  <dd>Laravel, Go, Java, Spring</dd>
+                </div>
+                <div>
+                  <dt>Availability</dt>
+                  <dd>Freelance and contract work</dd>
                 </div>
                 <div>
                   <dt>Contact</dt>
@@ -92,7 +98,7 @@ export default function Home() {
           <div className="shell">
             <div className="section-head">
               <p className="eyebrow">Selected work</p>
-              <h2 id="work-title">Public repositories, indexed.</h2>
+              <h2 id="work-title">Read the code before we talk.</h2>
               <p className="section-count">
                 {String(projects.length).padStart(2, "0")} projects
               </p>
@@ -104,19 +110,23 @@ export default function Home() {
         <section id="building" className="practice" aria-labelledby="practice-title">
           <div className="shell practice-grid">
             <div className="practice-head">
-              <p className="eyebrow">Practice</p>
-              <h2 id="practice-title">Building beyond client work.</h2>
+              <p className="eyebrow">Approach</p>
+              <h2 id="practice-title">Start small. Ship something real.</h2>
             </div>
             <div className="practice-body">
               <p className="practice-lead">
-                I find real problems, validate an idea, ship a small first
-                version, and learn from the people who use it.
+                Big scopes hide uncertain ideas. I take one piece that can be
+                built and used, deliver it, and let the result decide the next
+                step. You see working software early instead of a long
+                specification that may or may not survive contact with users.
               </p>
               <div className="practice-focus">
-                <h3>Currently exploring</h3>
+                <h3>What I take on</h3>
                 <ul>
-                  <li>Developer tools</li>
-                  <li>Workflow automation</li>
+                  <li>New API or service</li>
+                  <li>Existing system extension</li>
+                  <li>Integrations and background jobs</li>
+                  <li>Web application delivery</li>
                 </ul>
               </div>
             </div>
@@ -127,7 +137,7 @@ export default function Home() {
           <div className="shell about-grid">
             <div className="about-head">
               <p className="eyebrow">About</p>
-              <h2 id="about-title">Engineer. Product-minded.</h2>
+              <h2 id="about-title">Ten years in, still close to the code.</h2>
               <dl className="about-facts">
                 <div>
                   <dt>Name</dt>
@@ -135,7 +145,7 @@ export default function Home() {
                 </div>
                 <div>
                   <dt>Role</dt>
-                  <dd>Application developer</dd>
+                  <dd>Freelance application developer</dd>
                 </div>
                 <div>
                   <dt>Focus</dt>
@@ -145,17 +155,22 @@ export default function Home() {
             </div>
             <div className="about-copy">
               <p>
-                I focus on backend systems and APIs: the parts of software that
-                need to be reliable, maintainable, and ready to evolve.
+                Most of my work lives on the server: the data model, the API,
+                the authentication, the background jobs, and the integration
+                points that everything else depends on. When that layer is
+                clear, the rest of a product is easier to build and cheaper to
+                change.
               </p>
               <p>
-                Good engineering starts with understanding the problem. I ask
-                questions, suggest simpler paths, and communicate clearly about
-                what is feasible.
+                I care about the parts that are easy to postpone: predictable
+                errors, sensible names, tests where they pay for themselves,
+                and code the next developer can read without a walkthrough.
               </p>
               <p>
-                Client work teaches execution and reliability. Product work
-                teaches ownership and decision-making. Both shape how I build.
+                Ten years of professional work has taught me two things. Real
+                constraints beat perfect plans, and the fastest route is
+                usually the simplest one that holds. I would rather tell you
+                what will not work now than sell you a rewrite later.
               </p>
               <p className="signoff">
                 Gustafa Bayu
@@ -169,12 +184,12 @@ export default function Home() {
           <div className="shell contact-grid">
             <div className="contact-head">
               <p className="eyebrow light">Contact</p>
-              <h2 id="contact-title">Have a problem worth solving?</h2>
+              <h2 id="contact-title">Tell me what you are building.</h2>
             </div>
             <div className="contact-body">
               <p className="contact-lead">
-                Share a backend challenge, integration, MVP, or web application
-                with me.
+                Send the problem, the stack you are on, and your rough timeline.
+                I will tell you whether I can help and what I would do first.
               </p>
               <div className="contact-actions">
                 <a
@@ -183,7 +198,7 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Start a conversation
+                  Message me on LinkedIn
                 </a>
                 <a
                   className="btn-ghost-light"
@@ -202,7 +217,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="shell footer-inner">
           <p>&copy; {new Date().getFullYear()} Gustafa Bayu</p>
-          <p>Application developer</p>
+          <p>Freelance application developer</p>
           <a href="#home">Back to top</a>
         </div>
       </footer>
