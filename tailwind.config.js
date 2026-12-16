@@ -1,4 +1,10 @@
 /** @type {import('tailwindcss').Config} */
+const { palette } = require("./src/theme.json");
+
+const cssVariables = Object.fromEntries(
+  Object.entries(palette).map(([name, value]) => [`--${name}`, value])
+);
+
 module.exports = {
   content: ["./app/**/*.{js,ts,jsx,tsx,mdx}", "./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
@@ -16,17 +22,9 @@ module.exports = {
       },
     },
     extend: {
-      colors: {
-        paper: "#F4F2EC",
-        "paper-2": "#EBE8DF",
-        ink: "#111111",
-        "ink-soft": "#464642",
-        "ink-mute": "#6B6A64",
-        rule: "#D6D3C9",
-        accent: "#C8102E",
-        "accent-deep": "#9E0C24",
-        "on-accent": "#F4F2EC",
-      },
+      colors: Object.fromEntries(
+        Object.keys(palette).map((name) => [name, `var(--${name})`])
+      ),
       fontFamily: {
         sans: ["var(--font-sans)", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
       },
@@ -35,5 +33,9 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    function ({ addBase }) {
+      addBase({ ":root": cssVariables });
+    },
+  ],
 };

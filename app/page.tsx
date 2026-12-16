@@ -1,5 +1,6 @@
-import { ProjectIndex } from "../src/components/project-index";
+import { WorkSection } from "../src/components/work-section";
 import { projects } from "../src/data/projects";
+import { site } from "../src/data/site";
 
 export default function Home() {
   return (
@@ -10,9 +11,9 @@ export default function Home() {
 
       <header className="site-header">
         <div className="shell header-inner">
-          <a className="brand" href="#home" aria-label="Gustafa Bayu, home">
-            <span className="brand-name">Gustafa Bayu</span>
-            <span className="brand-role">Freelance application developer</span>
+          <a className="brand" href="#home" aria-label={`${site.name}, home`}>
+            <span className="brand-name">{site.name}</span>
+            <span className="brand-role">{site.role}</span>
           </a>
           <nav className="site-nav" aria-label="Primary navigation">
             <a href="#work">Work</a>
@@ -35,7 +36,7 @@ export default function Home() {
                 <span className="accent-dot">.</span>
               </h1>
               <p className="hero-intro">
-                I am Gustafa Bayu. For more than 10 years I have built the
+                I am {site.name}. For more than 10 years I have built the
                 server side of web products: APIs, data models, integrations,
                 and the applications that sit on top of them. If your product
                 needs a backend you can keep extending, that is the work I take
@@ -44,7 +45,7 @@ export default function Home() {
               <div className="hero-actions">
                 <a
                   className="btn-primary"
-                  href="https://linkedin.com/in/gustafabayu"
+                  href={site.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -63,7 +64,7 @@ export default function Home() {
               <dl className="facts">
                 <div>
                   <dt>Experience</dt>
-                  <dd>More than 10 years</dd>
+                  <dd>{site.tenure}</dd>
                 </div>
                 <div>
                   <dt>Focus</dt>
@@ -81,7 +82,7 @@ export default function Home() {
                   <dt>Contact</dt>
                   <dd>
                     <a
-                      href="https://linkedin.com/in/gustafabayu"
+                      href={site.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -94,18 +95,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="work" className="work" aria-labelledby="work-title">
-          <div className="shell">
-            <div className="section-head">
-              <p className="eyebrow">Selected work</p>
-              <h2 id="work-title">Read the code before we talk.</h2>
-              <p className="section-count">
-                {String(projects.length).padStart(2, "0")} projects
-              </p>
-            </div>
-            <ProjectIndex projects={projects} />
-          </div>
-        </section>
+        <WorkSection projects={projects} />
 
         <section id="building" className="practice" aria-labelledby="practice-title">
           <div className="shell practice-grid">
@@ -141,11 +131,11 @@ export default function Home() {
               <dl className="about-facts">
                 <div>
                   <dt>Name</dt>
-                  <dd>Gustafa Bayu</dd>
+                  <dd>{site.name}</dd>
                 </div>
                 <div>
                   <dt>Role</dt>
-                  <dd>Freelance application developer</dd>
+                  <dd>{site.role}</dd>
                 </div>
                 <div>
                   <dt>Focus</dt>
@@ -173,7 +163,7 @@ export default function Home() {
                 what will not work now than sell you a rewrite later.
               </p>
               <p className="signoff">
-                Gustafa Bayu
+                {site.name}
                 <span>Application developer</span>
               </p>
             </div>
@@ -194,7 +184,7 @@ export default function Home() {
               <div className="contact-actions">
                 <a
                   className="btn-paper"
-                  href="https://linkedin.com/in/gustafabayu"
+                  href={site.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -202,7 +192,7 @@ export default function Home() {
                 </a>
                 <a
                   className="btn-ghost-light"
-                  href="https://github.com/gustafabayu"
+                  href={site.github}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -216,8 +206,8 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="shell footer-inner">
-          <p>&copy; {new Date().getFullYear()} Gustafa Bayu</p>
-          <p>Freelance application developer</p>
+          <p>&copy; {new Date().getFullYear()} {site.name}</p>
+          <p>{site.role}</p>
           <a href="#home">Back to top</a>
         </div>
       </footer>

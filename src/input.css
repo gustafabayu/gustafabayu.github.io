@@ -2,17 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Palette tokens are emitted from src/theme.json by tailwind.config.js. */
 :root {
   color-scheme: light;
-  --paper: #f4f2ec;
-  --paper-2: #ebe8df;
-  --ink: #111111;
-  --ink-soft: #464642;
-  --ink-mute: #6b6a64;
-  --rule: #d6d3c9;
-  --accent: #c8102e;
-  --accent-deep: #9e0c24;
-  --on-accent: #f4f2ec;
   --sans: var(--font-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
