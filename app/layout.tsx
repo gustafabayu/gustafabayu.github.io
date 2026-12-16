@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Libre_Franklin } from "next/font/google";
+import theme from "../src/theme.json";
+import { site } from "../src/data/site";
 import "../src/input.css";
 
 const sans = Libre_Franklin({
@@ -9,25 +11,25 @@ const sans = Libre_Franklin({
   display: "swap",
 });
 
+const title = `${site.name} | ${site.role}`;
+
 export const metadata: Metadata = {
-  title: "Gustafa Bayu | Freelance Application Developer",
-  description:
-    "Gustafa Bayu is a freelance application developer focused on backend systems, APIs, and web applications, with more than 10 years of professional experience.",
+  title,
+  description: site.description,
   keywords: ["application developer", "backend systems", "API development", "web applications"],
-  authors: [{ name: "Gustafa Bayu" }],
+  authors: [{ name: site.name }],
   openGraph: {
-    title: "Gustafa Bayu | Application Developer",
-    description:
-      "Gustafa Bayu is an application developer focused on backend systems, APIs, and web applications, with more than 10 years of professional experience.",
-    url: "https://gustafabayu.github.io/",
-    siteName: "Gustafa Bayu",
+    title,
+    description: site.description,
+    url: site.url,
+    siteName: site.name,
     locale: "en_US",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f2ec",
+  themeColor: theme.palette.paper,
 };
 
 export default function RootLayout({
