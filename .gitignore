@@ -5,8 +5,9 @@ out/
 next-env.d.ts
 .taste-skill/
 /AGENTS.md
-/.impeccable/mocks/decision/
-/.impeccable/review/
-
 build.log
-.impeccable/review/
+
+DESIGN.md
+PRODUCT.md
+anti-slop/
+.impeccable/
