@@ -13,6 +13,13 @@
   box-sizing: border-box;
 }
 
+a[href], button, [role="button"] {
+  cursor: pointer;
+}
+[disabled] {
+  cursor: not-allowed;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -115,6 +122,12 @@ a {
   width: fit-content;
   min-height: 44px;
   text-decoration: none;
+}
+.brand:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.26em;
 }
 
 .brand-name {
