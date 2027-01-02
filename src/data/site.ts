@@ -1,6 +1,6 @@
 export const site = {
   name: "Gustafa Bayu",
-  role: "Freelance application developer",
+  role: "Software Engineer | Full-Stack Application Development | Business & Enterprise Solutions",
   tenure: "More than 10 years",
   description:
     "Gustafa Bayu is a freelance application developer focused on backend systems, APIs, and web applications, with more than 10 years of professional experience.",
