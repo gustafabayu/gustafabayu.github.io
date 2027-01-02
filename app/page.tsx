@@ -36,7 +36,7 @@ export default function Home() {
                 <span className="accent-dot">.</span>
               </h1>
               <p className="hero-intro">
-                I am {site.name}. For more than 10 years I have built the
+                I am {site.name}. {site.tenure} I have built the
                 server side of web products: APIs, data models, integrations,
                 and the applications that sit on top of them. If your product
                 needs a backend you can keep extending, that is the work I take
